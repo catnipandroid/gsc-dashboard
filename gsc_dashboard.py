@@ -58,8 +58,8 @@ SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly"]
 
 @st.cache_resource
 def get_sc_service():
-    creds = service_account.Credentials.from_service_account_file(
-        "service_account.json",
+    creds = service_account.Credentials.from_service_account_info(
+        st.secrets["gcp_service_account"],
         scopes=SCOPES,
     )
     return build("searchconsole", "v1", credentials=creds)
